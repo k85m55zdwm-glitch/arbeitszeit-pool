@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b4d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Arbeitszeit &amp; POOL</title>
+<style>
+:root{--navy:#172b4d;--blue:#2859a5;--bg:#f3f5f8;--card:#fff;--text:#1e293b;--muted:#64748b;--line:#e2e8f0;--green:#16835d;--red:#bd4545}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+header{background:var(--navy);color:white;padding:22px 18px 18px;position:sticky;top:0;z-index:3}header h1{font-size:21px;margin:0 0 4px}header p{margin:0;color:#d4deed;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--muted);padding:10px 13px;border-radius:22px;font-weight:650}.tabs button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px #172b4d08}.card h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.bigtime{font-size:38px;font-weight:750;letter-spacing:-1px;margin:8px 0}.status{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;padding:6px 10px;border-radius:20px;background:#edf2f7}.dot{width:8px;height:8px;border-radius:50%;background:#94a3b8}.dot.on{background:#16a36d}
+button{font:inherit;cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:14px 18px;font-weight:700;width:100%;font-size:17px}.danger{background:#fff0f0;color:var(--red);border:1px solid #f1cccc;border-radius:12px;padding:12px;font-weight:700;width:100%}.secondary{background:white;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);font-weight:600}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:21px;margin-top:4px}.entry{padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entrytop{display:flex;justify-content:space-between;gap:8px;font-weight:650}.entry small{color:var(--muted)}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--text);font:inherit}input[type=checkbox]{width:auto;transform:scale(1.15);margin-right:7px} .check{display:flex;align-items:center;margin:10px 0;color:var(--text);font-size:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.monthnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.monthnav button{width:auto}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dayhead,.day{font-size:12px;text-align:center;padding:8px 2px}.dayhead{color:var(--muted);font-weight:700}.day{background:#f8fafc;border-radius:8px;min-height:44px}.day.today{outline:2px solid var(--blue)}.day.work{background:#e3efff}.day.leave{background:#e0f4e9}.day .num{font-weight:700}.pill{font-size:9px;color:var(--muted);display:block}.note{background:#fff8e8;border:1px solid #f1dfb5;border-radius:12px;padding:11px;font-size:13px;color:#795b20}.good{color:var(--green)}.bad{color:var(--red)}.hidden{display:none!important}
+@media(min-width:650px){main{padding:20px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><h1>Arbeitszeit &amp; POOL</h1><p>Deine persönliche Arbeitszeitübersicht</p></header>
+<main>
+<nav class="tabs" aria-label="Bereiche">
+<button class="active" data-tab="heute">Heute</button><button data-tab="zeiten">Stempelungen</button><button data-tab="kalender">Kalender &amp; Urlaub</button><button data-tab="auswertung">Auswertung</button><button data-tab="einstellungen">Einstellungen</button>
+</nav>
+<section id="heute" class="panel active">
+<div class="card">
+<div class="row"><div><div class="muted" id="todayDate"></div><div class="bigtime" id="clock">--:--:--</div></div><div style="text-align:right"><span class="status"><i class="dot" id="dot"></i><span id="status">Nicht eingestempelt</span></span></div></div>
+<div class="grid" style="margin:12px 0"><div class="stat"><span class="muted">Heute gearbeitet</span><b id="todayWorked">0:00 h</b></div><div class="stat"><span class="muted">Tages-Soll</span><b id="todayTarget">8:00 h</b></div></div>
+<button class="primary" id="stampBtn">START – einstempeln</button>
+<p class="muted" id="stampHint" style="margin-bottom:0">Der Zeitstempel wird auf diesem Gerät gespeichert.</p>
+</div>
+<div class="card"><h2>POOL-Übersicht</h2><div class="grid"><div class="stat"><span class="muted">Aktueller POOL</span><b id="poolNow">0:00 h</b></div><div class="stat"><span class="muted">Zur Auszahlung</span><b id="payoutNow">0:00 h</b></div></div><p class="muted">POOL-Obergrenze: 40 Stunden. Darüber hinausgehende Plusstunden werden separat zur Auszahlung vorgemerkt.</p></div>
+<div class="card"><h2>Letzte Stempelungen</h2><div id="recentEntries" class="muted">Noch keine Stempelungen vorhanden.</div><button class="secondary" style="width:100%;margin-top:10px" data-goto="zeiten">Alle Stempelungen ansehen</button></div>
+</section>
+<section id="zeiten" class="panel">
+<div class="card"><h2>Alle Stempelungen</h2><div id="allEntries"></div></div>
+<div class="card"><h2>Eintrag manuell ergänzen</h2><p class="muted">Zum Nachtragen oder Korrigieren einer vergessenen Stempelung.</p>
+<div class="formgrid"><div><label>Datum</label><input id="manualDate" type="date"></div><div><label>Beginn</label><input id="manualStart" type="time"></div><div><label>Ende</label><input id="manualEnd" type="time"></div><div><label>Notiz (optional)</label><input id="manualNote" placeholder="z. B. Außentermin"></div></div>
+<button class="primary" id="addManual" style="margin-top:12px">Eintrag speichern</button></div>
+</section>
+<section id="kalender" class="panel">
+<div class="card"><h2>Kalender</h2><div class="monthnav"><button class="secondary" id="prevMonth">‹</button><b id="monthLabel"></b><button class="secondary" id="nextMonth">›</button></div><div class="calendar" id="calendar"></div><p class="muted">Blau = Arbeitstag mit Stempelung · Grün = Urlaub</p></div>
+<div class="card"><h2>Urlaub eintragen</h2><div class="formgrid"><div><label>Von</label><input id="leaveFrom" type="date"></div><div><label>Bis einschließlich</label><input id="leaveTo" type="date"></div></div><button class="primary" id="addLeave" style="margin-top:12px">Urlaub speichern</button><div id="leaveList" style="margin-top:12px"></div></div>
+<div class="card"><h2>Urlaubskonto</h2><div class="grid"><div class="stat"><span class="muted">Anspruch inkl. Übertrag</span><b id="leaveEntitlement">30 Tage</b></div><div class="stat"><span class="muted">Noch verfügbar</span><b id="leaveRemaining">30 Tage</b></div></div><p class="muted" id="leaveUsed"></p></div>
+</section>
+<section id="auswertung" class="panel">
+<div class="card"><h2>Auswertung</h2><label>Zeitraum</label><div class="row"><input type="month" id="reportMonth"><button class="secondary" id="yearReport">Jahresübersicht</button></div><div class="grid" style="margin-top:12px">
+<div class="stat"><span class="muted">Ist-Stunden</span><b id="rActual">0:00 h</b></div><div class="stat"><span class="muted">Soll-Stunden</span><b id="rTarget">0:00 h</b></div><div class="stat"><span class="muted">Differenz</span><b id="rDiff">0:00 h</b></div><div class="stat"><span class="muted">Pausen abgezogen</span><b id="rBreaks">0:00 h</b></div><div class="stat"><span class="muted">Urlaubstage</span><b id="rLeave">0</b></div><div class="stat"><span class="muted">POOL Ende</span><b id="rPool">0:00 h</b></div></div><div class="stat" style="margin-top:10px"><span class="muted">Geschätzter Verdienst im Zeitraum</span><b id="rGross">Brutto: –</b><b id="rNet" style="font-size:17px">Netto: –</b><small class="muted">Berechnet aus Ist-Stunden × eingetragenem Stundenlohn. Netto ist nur eine Schätzung bzw. dein eingetragener Nettowert.</small></div><div class="stat" style="margin-top:10px"><span class="muted">Stunden zur Auszahlung (kumuliert)</span><b id="rPayout">0:00 h</b></div></div>
+<div class="card"><h2>Daten sichern</h2><p class="muted">Exportiere eine Sicherungskopie regelmäßig. Beim Import wird der aktuelle Datenbestand ersetzt.</p><div class="actions"><button class="secondary" id="exportBtn">Sicherung exportieren</button><button class="secondary" id="importBtn">Sicherung importieren</button><input id="importFile" type="file" accept="application/json" class="hidden"></div><button class="secondary" id="csvBtn" style="width:100%;margin-top:9px">Stempelungen als CSV exportieren</button></div>
+</section>
+<section id="einstellungen" class="panel">
+<div class="card"><h2>Arbeitszeit &amp; Pausen</h2><p class="muted">Tägliches Soll individuell für jeden Wochentag einstellen.</p><div id="targets"></div>
+<label class="check"><input type="checkbox" id="morningBreak" checked> Vormittagspause automatisch abziehen (Mo–Fr, 09:00–09:15)</label>
+<label class="check"><input type="checkbox" id="lunchBreak"> Mittagspause automatisch abziehen (Mo–Do, 12:00–12:30)</label><p class="muted">Es wird nur die Pause abgezogen, die tatsächlich innerhalb deiner gestempelten Arbeitszeit liegt.</p></div>
+<div class="card"><h2>POOL</h2><label>POOL-Obergrenze in Stunden</label><input id="poolCap" type="number" min="0" step="0.5"><p class="muted">Plusstunden über der Grenze werden zur Auszahlung vorgemerkt. Minusstunden reduzieren den POOL.</p></div>
+<div class="card"><h2>Urlaubsanspruch</h2><div class="formgrid"><div><label>Jahresanspruch (Tage)</label><input id="annualLeave" type="number" min="0" step="0.5"></div><div><label>Übertrag aus Vorjahr (Tage)</label><input id="carryLeave" type="number" min="0" step="0.5"></div></div><p class="muted">Der Übertrag wird zum Jahresanspruch addiert. Urlaubstage werden für Montag bis Freitag gezählt.</p></div>
+<div class="card"><h2>Stundenlohn</h2><div class="formgrid"><div><label>Brutto pro Stunde (€)</label><input id="grossRate" type="number" min="0" step="0.01"></div><div><label>Netto pro Stunde (€)</label><input id="netRate" type="number" min="0" step="0.01"></div></div><p class="muted">Die Nettoauswertung ist keine Steuerberechnung.</p><button class="primary" id="saveSettings" style="margin-top:12px">Einstellungen speichern</button></div>
+<div class="note">Deine Daten bleiben lokal in diesem Browser auf diesem Gerät. Sie werden nicht automatisch zwischen iPhone und iPad synchronisiert. Nutze regelmäßig die Sicherung.</div>
+</section>
+</main>
+<script src="app.js"></script>
+</body></html>

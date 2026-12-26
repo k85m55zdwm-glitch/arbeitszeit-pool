@@ -44,4 +44,5 @@ $("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=asyn
 $("csvBtn").onclick=()=>{let rows=[["Datum","Beginn","Ende","Pause_min","Arbeitszeit_min","Notiz"]];db.entries.filter(e=>e.end).forEach(e=>rows.push([e.date||dateKey(e.start),dateTime(e.start),dateTime(e.end),calcBreaks(new Date(e.start),new Date(e.end)),Math.round(worked(e)),e.note||""]));download(rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\n"),"stempelungen.csv","text/csv;charset=utf-8")};
 function download(content,name,type){let a=document.createElement("a"),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 renderSettings();render();renderCalendar();setInterval(()=>{let o=currentOpen();if(o){let t=todayTotals();$("todayWorked").textContent=fmtMin(t.a)}$("clock").textContent=new Date().toLocaleTimeString("de-DE")},1000);
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 
